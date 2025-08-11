@@ -7,18 +7,46 @@
 
 import SwiftUI
 
-struct ContentView: View {
+struct GroceryItem: Identifiable {
+    let id = UUID()
+    let name: String
+    var isCompleted: Bool
+}
+
+struct GroceryListView: View {
+    @State private var groceryItems = [
+        GroceryItem(name: "Milk", isCompleted: false),
+        GroceryItem(name: "Bread", isCompleted: true),
+        GroceryItem(name: "Eggs", isCompleted: false),
+        GroceryItem(name: "Apples", isCompleted: false),
+        GroceryItem(name: "Chicken", isCompleted: true),
+        GroceryItem(name: "Rice", isCompleted: false),
+        GroceryItem(name: "Tomatoes", isCompleted: false),
+        GroceryItem(name: "Cheese", isCompleted: false)
+    ]
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        NavigationView {
+            List {
+                ForEach(0..<groceryItems.count, id: \.self) { index in
+                    HStack {
+                        Text(groceryItems[index].name)
+                            .font(.body)
+                            .strikethrough(groceryItems[index].isCompleted)
+                            .foregroundColor(groceryItems[index].isCompleted ? .gray : .primary)
+                        
+                        Spacer()
+                        
+                        Toggle("", isOn: $groceryItems[index].isCompleted)
+                    }
+                    .padding(.vertical, 4)
+                }
+            }
+            .navigationTitle("Grocery List")
         }
-        .padding()
     }
 }
 
 #Preview {
-    ContentView()
+    GroceryListView()
 }

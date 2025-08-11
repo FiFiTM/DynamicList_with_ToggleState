@@ -11,7 +11,7 @@ import SwiftUI
 struct DynamicList_with_ToggleStateApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            GroceryListView()
         }
     }
 }
